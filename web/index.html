@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aerodynamic Surrogate WebXR</title>
+    <style>
+        body { margin: 0; padding: 0; overflow: hidden; background-color: #121212; color: white; font-family: sans-serif; }
+        #canvas-container { width: 100vw; height: 100vh; display: block; }
+        #ui-panel {
+            position: absolute; top: 20px; left: 20px;
+            background: rgba(0, 0, 0, 0.7); padding: 20px; border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.5); z-index: 10; max-width: 300px;
+        }
+        input[type="file"] { margin-bottom: 10px; }
+        h1 { font-size: 1.5rem; margin-top: 0; }
+        .info { font-size: 0.9rem; margin-top: 10px; color: #ccc; }
+    </style>
+    <!-- Placeholder for ONNX Runtime Web and Three.js -->
+    <!-- <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script> -->
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script> -->
+</head>
+<body>
+    <div id="ui-panel">
+        <h1>Aerodynamic Surrogate</h1>
+        <p>Upload a vehicle geometry (STL) to predict the aerodynamic flow field.</p>
+        <input type="file" id="file-upload" accept=".stl">
+        <div class="info" id="status-text">Waiting for geometry...</div>
+    </div>
+    <div id="canvas-container"></div>
+    <script>
+        // Deployment structure initialized.
+        // The implementation requires loading the ONNX models:
+        // 1. encoder.onnx
+        // 2. trunk_deeponet.onnx
+        // When a user uploads an STL, Three.js parses it, we sample points, normalize, 
+        // run through the encoder, then the trunk, and visualize the output field.
+        
+        document.getElementById('file-upload').addEventListener('change', (e) => {
+            document.getElementById('status-text').innerText = "Loading geometry...";
+            // Logic for STL loading -> ONNX inference -> Three.js rendering goes here
+        });
+    </script>
+</body>
+</html>

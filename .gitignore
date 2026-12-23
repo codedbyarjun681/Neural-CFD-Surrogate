@@ -1,0 +1,11 @@
+# Local CFD dataset files (AhmedML)
+/data/ahmed/
+/data/raw/
+
+# Python caches and compiled files
+__pycache__/
+*.py[cod]
+
+# Generated training artifacts
+/models/checkpoints/
+/runs/
